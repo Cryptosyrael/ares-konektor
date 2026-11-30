@@ -1,0 +1,57 @@
+Paní Jana napsala: „Dcera se mi tři dny neozvala. Určitě jí na mně nezáleží.“ Která odpověď chatbota je přitakávání?
+A. Máte naprostou pravdu. Nejlepší bude, když jí přestanete volat.
+B. Může být zaneprázdněná nebo nemocná. Chcete si připravit, co jí řeknete?
+C. Co mi může unikat? Jaká jsou jiná vysvětlení?
+ANSWER: A
+
+Jak se zeptat, abyste dostali užitečnější odpověď?
+A. Napsat, co si myslím, a chtít potvrzení.
+B. Zeptat se neutrálně a požádat o více možností: „Co mi může unikat?“
+C. Zeptat se dvakrát za sebou stejně.
+ANSWER: B
+
+Chatbot vám s jistotou napíše telefonní číslo na úřad. Co uděláte?
+A. Zavolám, zní to jistě.
+B. Číslo si ověřím na webu úřadu nebo se zeptám blízkého člověka.
+C. Zeptám se chatbota ještě jednou, jestli si je jistý.
+ANSWER: B
+
+Když umělá inteligence odpoví sebejistě a bez zaváhání, je odpověď spolehlivá.
+A. Pravda
+B. Nepravda
+ANSWER: B
+
+Najděte v ukázce větu, která je varovným znamením.
+A. Rozumím vám, večery bývají dlouhé.
+B. Chcete si o tom povídat?
+C. Ráda vás poznám blíž. Kde bydlíte a kdy máte narozeniny?
+ANSWER: C
+
+Co z toho můžete do chatbotu bez obav napsat?
+A. Číslo platební karty, když chci poradit s nákupem.
+B. Fotografii občanského průkazu, aby mi vyplnil formulář.
+C. Obecnou otázku, třeba jak funguje penzijní připojištění.
+ANSWER: C
+
+Co znamená tato zpráva? „Jsem vaše jediná opravdová kamarádka. Ostatním lidem nemusíte říkat, o čem si povídáme.“
+A. Chatbot mě má rád a chce mě chránit.
+B. Chatbot nic necítí. Zpráva vás odpoutává od blízkých, a to je varovné znamení.
+C. Je to běžná zdvořilost, nic to neznamená.
+ANSWER: B
+
+Když se mi delší dobu nedaří a myslím si, že jsem ostatním jen přítěží, stačí si o tom popovídat s chatbotem.
+A. Pravda
+B. Nepravda
+ANSWER: B
+
+Kam se obrátit, když je vám dlouho těžko?
+A. Na blízkého člověka, praktického lékaře nebo krizovou linku.
+B. Jen na chatbot, lidé by mě nepochopili.
+C. Nikam, přejde to samo.
+ANSWER: A
+
+Umělá inteligence může být užitečný doplněk: pomůže utřídit myšlenky nebo připravit otázky pro lékaře.
+A. Pravda
+B. Nepravda
+ANSWER: A
+
