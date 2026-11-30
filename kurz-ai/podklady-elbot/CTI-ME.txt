@@ -1,0 +1,50 @@
+STROJ, KTERÝ NASLOUCHÁ – podklady pro vložení do Elbotu
+=======================================================
+
+Tato složka obsahuje celý obsah kurzu mimo webový modul: videa, titulky,
+texty a závěrečný test. Nic z toho nepotřebuje původní modul ani SCORM.
+
+videa/      7 videí ve formátu MP4 (H.264 + AAC, 1920 × 1080, 25 snímků/s).
+            Název souboru začíná číslem videa, např. 2-1-pritakavac.mp4.
+            Titulky ve videu vypálené NEJSOU, jsou zvlášť ve složce titulky.
+
+titulky/    Ke každému videu soubor VTT se stejným názvem (čeština).
+            Na začátku repliky je vždy uvedeno, kdo mluví (Honza, Ozvěna,
+            Paní Jana, Chatbot píše …).
+
+nahledy/    Ke každému videu náhledový obrázek JPG (úvodní titulek videa).
+
+texty/      texty-kurzu.docx – všechny texty v pořadí kurzu: úvod, moduly,
+            přepisy videí, otázky ve videích se zpětnou vazbou, čtyři zásady,
+            kontakty a odkazy.
+
+kviz/       zaverecny-test.docx        – 10 otázek, správná možnost je označena
+                                         zeleně a slovem SPRÁVNĚ, u každé otázky
+                                         je zpětná vazba po správné a chybné odpovědi
+            zaverecny-test-moodle.xml  – stejný test pro import do Moodle
+                                         (Banka úloh → Import → formát Moodle XML)
+            zaverecny-test-aiken.txt   – stejný test v jednoduchém formátu Aiken
+                                         (bez zpětné vazby)
+            otazky-k-videim-moodle.xml – 5 otázek, které zaznějí ve videích
+                                         (nepovinné, např. jako úloha pod video)
+
+Pořadí v kurzu
+--------------
+Modul 1  Kdo mi odpovídá?   video 1.1
+Modul 2  Když AI zmate      videa 2.1, 2.2, 2.3
+Modul 3  Komu zavolat       videa 3.1, 3.2, 3.3
+Modul 4  Závěr a test       čtyři zásady + závěrečný test
+
+Ke splnění testu je potřeba 7 správných odpovědí z 10 (70 %).
+
+Jak se videa liší od webového modulu
+------------------------------------
+Ve videích 2.1, 2.2, 2.3, 3.1 a 3.2 je otázka „Zastavte a přemýšlejte“.
+V modulu na ni účastník odpovídal kliknutím. Ve videu se otázka s možnostmi
+zobrazí, zůstane chvíli na obrazovce a pak se sama označí správná odpověď
+se zdůvodněním. Kdo chce odpovídat doopravdy, může použít otázky ze souboru
+otazky-k-videim-moodle.xml.
+
+Na konci každého videa je několik sekund karta se zásadou, ke které video patří.
+
+Hlasy ve videích jsou vytvořené počítačem (uvedeno i přímo v obraze).

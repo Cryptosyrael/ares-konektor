@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Zabalí kurz do SCORM balíčku pro nahrání do LMS (Moodle, Elbot a další).
 
-    python3 zabalit-scorm.py           # SCORM 1.2 (nejširší podpora)
-    python3 zabalit-scorm.py --2004    # SCORM 2004 3rd Edition
+    python3 zabalit-scorm.py           # oba balíčky: SCORM 1.2 i SCORM 2004 3rd Edition
+    python3 zabalit-scorm.py --12      # jen SCORM 1.2 (nejširší podpora)
+    python3 zabalit-scorm.py --2004    # jen SCORM 2004 3rd Edition
 
 Vznikne ZIP ve složce dist/. Ten se v Moodle nahrává jako činnost „SCORM balíček“.
 Manifest se generuje ze seznamu souborů, takže nemůže zůstat pozadu za obsahem.
@@ -144,7 +145,12 @@ def manifest(soubory, scorm2004: bool, mastery: int) -> str:
 
 
 def main() -> int:
-    scorm2004 = '--2004' in sys.argv
+    # bez přepínače se staví oba balíčky, aby jeden nezůstal pozadu za obsahem
+    verze = [False] if '--12' in sys.argv else [True] if '--2004' in sys.argv else [False, True]
+    return max(zabal(v) for v in verze)
+
+
+def zabal(scorm2004: bool) -> int:
 
     SOUBORY = soubory()
     chybi = [s for s in ZAKLAD if not (KOREN / s).is_file()]

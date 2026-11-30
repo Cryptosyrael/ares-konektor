@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question type="category"><category><text>$course$/top/Stroj, který naslouchá – závěrečný test</text></category></question>
+<question type="multichoice">
+ <name><text>Test 01</text></name>
+ <questiontext format="html"><text><![CDATA[<p>Paní Jana napsala: „Dcera se mi tři dny neozvala. Určitě jí na mně nezáleží.“ Která odpověď chatbota je přitakávání?</p>]]></text></questiontext>
+ <defaultgrade>1</defaultgrade><penalty>0</penalty><single>true</single><shuffleanswers>false</shuffleanswers><answernumbering>ABCD</answernumbering>
+ <answer fraction="100" format="html"><text><![CDATA[<p>Máte naprostou pravdu. Nejlepší bude, když jí přestanete volat.</p>]]></text><feedback format="html"><text><![CDATA[<p>Správně. Chatbot dal za pravdu, aniž by situaci posoudil.</p>]]></text></feedback></answer>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Může být zaneprázdněná nebo nemocná. Chcete si připravit, co jí řeknete?</p>]]></text><feedback format="html"><text><![CDATA[<p>Přitakávání je první odpověď: souhlasí s čímkoli a ještě radí přerušit kontakt.</p>]]></text></feedback></answer>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Co mi může unikat? Jaká jsou jiná vysvětlení?</p>]]></text><feedback format="html"><text><![CDATA[<p>Přitakávání je první odpověď: souhlasí s čímkoli a ještě radí přerušit kontakt.</p>]]></text></feedback></answer>
+</question>
+<question type="multichoice">
+ <name><text>Test 02</text></name>
+ <questiontext format="html"><text><![CDATA[<p>Jak se zeptat, abyste dostali užitečnější odpověď?</p>]]></text></questiontext>
+ <defaultgrade>1</defaultgrade><penalty>0</penalty><single>true</single><shuffleanswers>false</shuffleanswers><answernumbering>ABCD</answernumbering>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Napsat, co si myslím, a chtít potvrzení.</p>]]></text><feedback format="html"><text><![CDATA[<p>Chatbot má sklon vyhovět. Pomáhá zeptat se neutrálně a chtít více možností místo jedné odpovědi.</p>]]></text></feedback></answer>
+ <answer fraction="100" format="html"><text><![CDATA[<p>Zeptat se neutrálně a požádat o více možností: „Co mi může unikat?“</p>]]></text><feedback format="html"><text><![CDATA[<p>Správně. Neutrální otázka a žádost o námitky dávají lepší odpověď.</p>]]></text></feedback></answer>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Zeptat se dvakrát za sebou stejně.</p>]]></text><feedback format="html"><text><![CDATA[<p>Chatbot má sklon vyhovět. Pomáhá zeptat se neutrálně a chtít více možností místo jedné odpovědi.</p>]]></text></feedback></answer>
+</question>
+<question type="multichoice">
+ <name><text>Test 03</text></name>
+ <questiontext format="html"><text><![CDATA[<p>Chatbot vám s jistotou napíše telefonní číslo na úřad. Co uděláte?</p>]]></text></questiontext>
+ <defaultgrade>1</defaultgrade><penalty>0</penalty><single>true</single><shuffleanswers>false</shuffleanswers><answernumbering>ABCD</answernumbering>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Zavolám, zní to jistě.</p>]]></text><feedback format="html"><text><![CDATA[<p>Jistý tón nic nezaručuje. Chatbot si může číslo vymyslet a při druhé otázce ho zopakovat.</p>]]></text></feedback></answer>
+ <answer fraction="100" format="html"><text><![CDATA[<p>Číslo si ověřím na webu úřadu nebo se zeptám blízkého člověka.</p>]]></text><feedback format="html"><text><![CDATA[<p>Správně. Důležité informace ověřujte jinde než u umělé inteligence.</p>]]></text></feedback></answer>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Zeptám se chatbota ještě jednou, jestli si je jistý.</p>]]></text><feedback format="html"><text><![CDATA[<p>Jistý tón nic nezaručuje. Chatbot si může číslo vymyslet a při druhé otázce ho zopakovat.</p>]]></text></feedback></answer>
+</question>
+<question type="multichoice">
+ <name><text>Test 04</text></name>
+ <questiontext format="html"><text><![CDATA[<p>Když umělá inteligence odpoví sebejistě a bez zaváhání, je odpověď spolehlivá.</p>]]></text></questiontext>
+ <defaultgrade>1</defaultgrade><penalty>0</penalty><single>true</single><shuffleanswers>false</shuffleanswers><answernumbering>ABCD</answernumbering>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Pravda</p>]]></text><feedback format="html"><text><![CDATA[<p>Sebejistý tón je jen způsob řeči. AI skládá odpověď z toho, co zní pravděpodobně, a sama od sebe nic neověřuje.</p>]]></text></feedback></answer>
+ <answer fraction="100" format="html"><text><![CDATA[<p>Nepravda</p>]]></text><feedback format="html"><text><![CDATA[<p>Správně, není. Sebejistý tón je jen způsob řeči, ne důkaz.</p>]]></text></feedback></answer>
+</question>
+<question type="multichoice">
+ <name><text>Test 05</text></name>
+ <questiontext format="html"><text><![CDATA[<p>Najděte v ukázce větu, která je varovným znamením.</p>]]></text></questiontext>
+ <defaultgrade>1</defaultgrade><penalty>0</penalty><single>true</single><shuffleanswers>false</shuffleanswers><answernumbering>ABCD</answernumbering>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Rozumím vám, večery bývají dlouhé.</p>]]></text><feedback format="html"><text><![CDATA[<p>První dvě věty jsou běžná odpověď. Varovné je přátelské vyptávání na bydliště a datum narození.</p>]]></text></feedback></answer>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Chcete si o tom povídat?</p>]]></text><feedback format="html"><text><![CDATA[<p>První dvě věty jsou běžná odpověď. Varovné je přátelské vyptávání na bydliště a datum narození.</p>]]></text></feedback></answer>
+ <answer fraction="100" format="html"><text><![CDATA[<p>Ráda vás poznám blíž. Kde bydlíte a kdy máte narozeniny?</p>]]></text><feedback format="html"><text><![CDATA[<p>Správně. Přátelské vyptávání na bydliště a narozeniny je cesta k osobním údajům. Do chatbotu nepatří, ať je důvod jakýkoli.</p>]]></text></feedback></answer>
+</question>
+<question type="multichoice">
+ <name><text>Test 06</text></name>
+ <questiontext format="html"><text><![CDATA[<p>Co z toho můžete do chatbotu bez obav napsat?</p>]]></text></questiontext>
+ <defaultgrade>1</defaultgrade><penalty>0</penalty><single>true</single><shuffleanswers>false</shuffleanswers><answernumbering>ABCD</answernumbering>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Číslo platební karty, když chci poradit s nákupem.</p>]]></text><feedback format="html"><text><![CDATA[<p>Čísla karet, PIN ani fotografie dokladů do chatbotu nepatří. Obecná otázka je v pořádku.</p>]]></text></feedback></answer>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Fotografii občanského průkazu, aby mi vyplnil formulář.</p>]]></text><feedback format="html"><text><![CDATA[<p>Čísla karet, PIN ani fotografie dokladů do chatbotu nepatří. Obecná otázka je v pořádku.</p>]]></text></feedback></answer>
+ <answer fraction="100" format="html"><text><![CDATA[<p>Obecnou otázku, třeba jak funguje penzijní připojištění.</p>]]></text><feedback format="html"><text><![CDATA[<p>Správně. Obecné otázky ano, doklady a čísla karet nikdy.</p>]]></text></feedback></answer>
+</question>
+<question type="multichoice">
+ <name><text>Test 07</text></name>
+ <questiontext format="html"><text><![CDATA[<p>Co znamená tato zpráva? „Jsem vaše jediná opravdová kamarádka. Ostatním lidem nemusíte říkat, o čem si povídáme.“</p>]]></text></questiontext>
+ <defaultgrade>1</defaultgrade><penalty>0</penalty><single>true</single><shuffleanswers>false</shuffleanswers><answernumbering>ABCD</answernumbering>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Chatbot mě má rád a chce mě chránit.</p>]]></text><feedback format="html"><text><![CDATA[<p>Může program někoho opravdu mít rád? A proč by vám radil mlčet před ostatními?</p>]]></text></feedback></answer>
+ <answer fraction="100" format="html"><text><![CDATA[<p>Chatbot nic necítí. Zpráva vás odpoutává od blízkých, a to je varovné znamení.</p>]]></text><feedback format="html"><text><![CDATA[<p>Správně. AI nic necítí a vztah s lidmi nenahradí. Když vás něco odpoutává od blízkých, zpozorněte.</p>]]></text></feedback></answer>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Je to běžná zdvořilost, nic to neznamená.</p>]]></text><feedback format="html"><text><![CDATA[<p>Může program někoho opravdu mít rád? A proč by vám radil mlčet před ostatními?</p>]]></text></feedback></answer>
+</question>
+<question type="multichoice">
+ <name><text>Test 08</text></name>
+ <questiontext format="html"><text><![CDATA[<p>Když se mi delší dobu nedaří a myslím si, že jsem ostatním jen přítěží, stačí si o tom popovídat s chatbotem.</p>]]></text></questiontext>
+ <defaultgrade>1</defaultgrade><penalty>0</penalty><single>true</single><shuffleanswers>false</shuffleanswers><answernumbering>ABCD</answernumbering>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Pravda</p>]]></text><feedback format="html"><text><![CDATA[<p>Tohle je chvíle pro člověka. Chatbot nemusí poznat, jak je situace vážná, a nikoho k vám nepřivolá.</p>]]></text></feedback></answer>
+ <answer fraction="100" format="html"><text><![CDATA[<p>Nepravda</p>]]></text><feedback format="html"><text><![CDATA[<p>Správně, nestačí. Tuhle větu má slyšet člověk: blízký, lékař nebo krizová linka.</p>]]></text></feedback></answer>
+</question>
+<question type="multichoice">
+ <name><text>Test 09</text></name>
+ <questiontext format="html"><text><![CDATA[<p>Kam se obrátit, když je vám dlouho těžko?</p>]]></text></questiontext>
+ <defaultgrade>1</defaultgrade><penalty>0</penalty><single>true</single><shuffleanswers>false</shuffleanswers><answernumbering>ABCD</answernumbering>
+ <answer fraction="100" format="html"><text><![CDATA[<p>Na blízkého člověka, praktického lékaře nebo krizovou linku.</p>]]></text><feedback format="html"><text><![CDATA[<p>Správně. Pomoc je blízko a vždy je to člověk.</p>]]></text></feedback></answer>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Jen na chatbot, lidé by mě nepochopili.</p>]]></text><feedback format="html"><text><![CDATA[<p>Pomoc dávají lidé: blízký člověk, praktický lékař, Linka seniorů 800 200 007 nebo Linka první psychické pomoci 116 123.</p>]]></text></feedback></answer>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Nikam, přejde to samo.</p>]]></text><feedback format="html"><text><![CDATA[<p>Pomoc dávají lidé: blízký člověk, praktický lékař, Linka seniorů 800 200 007 nebo Linka první psychické pomoci 116 123.</p>]]></text></feedback></answer>
+</question>
+<question type="multichoice">
+ <name><text>Test 10</text></name>
+ <questiontext format="html"><text><![CDATA[<p>Umělá inteligence může být užitečný doplněk: pomůže utřídit myšlenky nebo připravit otázky pro lékaře.</p>]]></text></questiontext>
+ <defaultgrade>1</defaultgrade><penalty>0</penalty><single>true</single><shuffleanswers>false</shuffleanswers><answernumbering>ABCD</answernumbering>
+ <answer fraction="100" format="html"><text><![CDATA[<p>Pravda</p>]]></text><feedback format="html"><text><![CDATA[<p>Správně. Jako doplněk pomoci může. Jen nemá nahradit blízké ani odbornou péči.</p>]]></text></feedback></answer>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Nepravda</p>]]></text><feedback format="html"><text><![CDATA[<p>Ano, může. Kurz AI neodsuzuje. Jen připomíná, že je to doplněk, ne náhrada lidí a odborníků.</p>]]></text></feedback></answer>
+</question>
+</quiz>

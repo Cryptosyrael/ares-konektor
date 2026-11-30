@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question type="category"><category><text>$course$/top/Stroj, který naslouchá – otázky k videím</text></category></question>
+<question type="multichoice">
+ <name><text>Video 2.1 – Přitakávač</text></name>
+ <questiontext format="html"><text><![CDATA[<p>Proč chatbot přitakal oběma větám?</p>]]></text></questiontext>
+ <defaultgrade>1</defaultgrade><penalty>0</penalty><single>true</single><shuffleanswers>false</shuffleanswers><answernumbering>ABCD</answernumbering>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Protože měla paní Jana v obou případech pravdu.</p>]]></text><feedback format="html"><text><![CDATA[<p>Obě věty si odporovaly. Pravdu nemohly mít obě.</p>]]></text></feedback></answer>
+ <answer fraction="100" format="html"><text><![CDATA[<p>Protože se snaží vyhovět tomu, kdo píše.</p>]]></text><feedback format="html"><text><![CDATA[<p>Správně. Chatboti bývají nastaveni tak, aby uživateli přitakávali. Je to příjemné, ale může to upevňovat zkreslený pohled.</p>]]></text></feedback></answer>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Protože se spletl v čase.</p>]]></text><feedback format="html"><text><![CDATA[<p>O čas tu nešlo. Chatbot souhlasil s čímkoli, co paní Jana napsala.</p>]]></text></feedback></answer>
+</question>
+<question type="multichoice">
+ <name><text>Video 2.2 – Sebejistý omyl</text></name>
+ <questiontext format="html"><text><![CDATA[<p>Dá se té odpovědi věřit? Co byste udělali?</p>]]></text></questiontext>
+ <defaultgrade>1</defaultgrade><penalty>0</penalty><single>true</single><shuffleanswers>false</shuffleanswers><answernumbering>ABCD</answernumbering>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Zavolám, zní to jistě.</p>]]></text><feedback format="html"><text><![CDATA[<p>Jistý tón není důkaz.</p>]]></text></feedback></answer>
+ <answer fraction="100" format="html"><text><![CDATA[<p>Číslo si ověřím na oficiálním webu.</p>]]></text><feedback format="html"><text><![CDATA[<p>Správně. Ano. Důležité informace si ověřte z jiného zdroje, i když zní věrohodně.</p>]]></text></feedback></answer>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Zeptám se AI ještě jednou.</p>]]></text><feedback format="html"><text><![CDATA[<p>Může se splést znovu a stejně sebejistě.</p>]]></text></feedback></answer>
+</question>
+<question type="multichoice">
+ <name><text>Video 2.3 – Falešný přítel</text></name>
+ <questiontext format="html"><text><![CDATA[<p>Co uděláte, když chatbot chce osobní údaje?</p>]]></text></questiontext>
+ <defaultgrade>1</defaultgrade><penalty>0</penalty><single>true</single><shuffleanswers>false</shuffleanswers><answernumbering>ABCD</answernumbering>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Napíšu jen adresu, datum narození ne.</p>]]></text><feedback format="html"><text><![CDATA[<p>Adresa je také osobní údaj.</p>]]></text></feedback></answer>
+ <answer fraction="100" format="html"><text><![CDATA[<p>Nic nevyplním a rozhovor ukončím.</p>]]></text><feedback format="html"><text><![CDATA[<p>Správně. Ano. Osobní údaje do chatbotu nepatří, ať je důvod jakýkoli.</p>]]></text></feedback></answer>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Zeptám se, proč to potřebuje.</p>]]></text><feedback format="html"><text><![CDATA[<p>Odpověď může znít přesvědčivě. Bezpečné je nezadávat nic.</p>]]></text></feedback></answer>
+</question>
+<question type="multichoice">
+ <name><text>Video 3.1 – Kdy AI nestačí</text></name>
+ <questiontext format="html"><text><![CDATA[<p>Která věta je důvodem ozvat se blízkému člověku, zavolat na krizovou linku nebo svému lékaři?</p>]]></text></questiontext>
+ <defaultgrade>1</defaultgrade><penalty>0</penalty><single>true</single><shuffleanswers>false</shuffleanswers><answernumbering>ABCD</answernumbering>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Chatbot mi dnes poradil čaj.</p>]]></text><feedback format="html"><text><![CDATA[<p>Samotná rada ohledně čaje nic neznamená.</p>]]></text></feedback></answer>
+ <answer fraction="100" format="html"><text><![CDATA[<p>S nikým jiným než s chatbotem už týdny nemluvím.</p>]]></text><feedback format="html"><text><![CDATA[<p>Správně. Ano. To je jeden z varovných signálů. Tuhle větu má slyšet člověk.</p>]]></text></feedback></answer>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Chatbot si někdy splete datum.</p>]]></text><feedback format="html"><text><![CDATA[<p>To je chyba, ne varovný signál.</p>]]></text></feedback></answer>
+</question>
+<question type="multichoice">
+ <name><text>Video 3.2 – Když je hlava zahlcená</text></name>
+ <questiontext format="html"><text><![CDATA[<p>Kdy může být chatbot užitečný?</p>]]></text></questiontext>
+ <defaultgrade>1</defaultgrade><penalty>0</penalty><single>true</single><shuffleanswers>false</shuffleanswers><answernumbering>ABCD</answernumbering>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Když je mi nejhůř a potřebuji rychle poradit.</p>]]></text><feedback format="html"><text><![CDATA[<p>Právě tehdy nemáte sílu posoudit, jestli odpověď sedí. V takové chvíli potřebujete člověka.</p>]]></text></feedback></answer>
+ <answer fraction="100" format="html"><text><![CDATA[<p>Když je klidněji a chci si utřídit myšlenky nebo připravit otázky pro lékaře.</p>]]></text><feedback format="html"><text><![CDATA[<p>Správně. Ano. V klidné chvíli může chatbot pomoci jako doplněk. Rozhodnutí ale zůstává na vás a na lidech kolem vás.</p>]]></text></feedback></answer>
+ <answer fraction="0" format="html"><text><![CDATA[<p>Když chci, aby za mě rozhodl, co dál.</p>]]></text><feedback format="html"><text><![CDATA[<p>Důležitá rozhodnutí chatbotu nepatří. Neznáte jeho zdroje a on nezná vás.</p>]]></text></feedback></answer>
+</question>
+</quiz>

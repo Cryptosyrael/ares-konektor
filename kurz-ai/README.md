@@ -51,8 +51,9 @@ najde sám. Mimo LMS se nic nemění a kurz běží jako obyčejná stránka.
 Hotové balíčky vzniknou do složky `dist/`:
 
 ```
-python3 zabalit-scorm.py           # SCORM 1.2 (nejširší podpora)
-python3 zabalit-scorm.py --2004    # SCORM 2004
+python3 zabalit-scorm.py           # oba balíčky najednou
+python3 zabalit-scorm.py --12      # jen SCORM 1.2 (nejširší podpora)
+python3 zabalit-scorm.py --2004    # jen SCORM 2004
 ```
 
 Skript si seznam souborů i hranici úspěšnosti bere z kurzu, nahrávky ze složky
@@ -164,6 +165,26 @@ Kurz je interní kurz Elpidy a schvaluje se až po odevzdání. Zbývá hlavně 
 
 Video 3.2 („Když je hlava zahlcená“, pohled krizové intervence) je odsouhlasené ředitelkou Elpidy (podle sdělení zadavatelky).
 Číslo ve videu 2.2 je „800 003 034“ (ověřila zadavatelka; starší „800 123 456“ patřilo skutečné službě, proto bylo nahrazeno).
+
+## Podklady mimo modul (pro Elbot)
+
+Složka `podklady-elbot/` obsahuje celý obsah kurzu jako samostatné soubory, které lze vložit do jiné
+platformy bez tohoto webového modulu: 7 videí MP4 (Full HD), titulky VTT, náhledy, texty kurzu (DOCX)
+a závěrečný test (DOCX, Moodle XML, Aiken). Popis je v `podklady-elbot/CTI-ME.txt`, vše dohromady
+v `dist/stroj-ktery-nasloucha-podklady-elbot.zip`.
+
+Podklady se vyrábějí z téhož obsahu jako modul (`content.js`, `audio/`), takže po změně textu nebo
+nahrávky je stačí vyrobit znovu:
+
+```
+python3 nastroje/server.py /cesta/k/repozitari &          # místní server
+node nastroje/natoc-video.js 2.1 /tmp/zaznam/2.1           # natočí video (potřebuje playwright)
+python3 nastroje/slozit-video.py /tmp/zaznam/2.1 audio podklady-elbot 2-1-pritakavac   # MP4 + VTT + náhled
+python3 nastroje/vyrobit-texty.py . podklady-elbot         # texty a test
+```
+
+Video se natáčí v „režimu záznamu“ (`index.html?zaznam=1#/video/2.1`): zobrazí se jen obraz videa,
+otázka se zodpoví sama a na konci je karta se zásadou. Zvuk se míchá z nahrávek přesně podle časů přehrávání.
 
 ## Přístupnost
 

@@ -278,3 +278,20 @@ body.nomotion *,body.nomotion *::before,body.nomotion *::after{animation:none !i
   body{background:#fff}
   .cert,.result{break-inside:avoid}
 }
+
+/* ikona přehrávání v seznamu videí je odkaz */
+.vid-list a.play{color:#fff;transition:transform .15s}
+.vid-list a.play:hover,.vid-list a.play:focus-visible{transform:scale(1.08);background:var(--cor)}
+.stage{cursor:pointer}
+.stage .overlay{cursor:default}
+/* režim záznamu: jen obraz videa přes celé okno, bez titulků (ty jsou zvlášť ve VTT) */
+body.zaznam{overflow:hidden}
+body.zaznam .top,body.zaznam .help-bar,body.zaznam .skip,body.zaznam .controls,body.zaznam .transcript{display:none !important}
+body.zaznam .player{border:0;border-radius:0}
+body.zaznam .stage{position:fixed;inset:0;width:auto;height:auto;max-height:none;min-height:0;aspect-ratio:auto;z-index:999;cursor:default}
+body.zaznam .stage .subs{display:none}
+body.zaznam .stage.titulek-videt .subs{display:block}
+/* pět karet pod sebou (video 3.3) se jinak nevejde pod horní štítek */
+.vcards:has(.vcard:nth-child(5)){gap:6px}
+.vcards:has(.vcard:nth-child(5)) .vcard{padding:4px 14px;line-height:1.3}
+body.zaznam .stage .center.cardsview:has(.vcard:nth-child(5)){top:12%;bottom:5%;justify-content:flex-start}

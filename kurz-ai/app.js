@@ -113,6 +113,10 @@
     });
   }
   const odhadSekund = (text) => Math.max(1.5, text.split(/\s+/).length * 0.55 + 0.8);
+  // Režim záznamu (index.html?zaznam=1#/video/2.1): jen obraz videa bez ovládání, otázka se zodpoví sama.
+  // Slouží k natočení videí do MP4, viz podklady-elbot/vyrobit-podklady.md.
+  const ZAZNAM = /[?&]zaznam=1/.test(location.search);
+  const zlog = (typ, data) => { if (ZAZNAM) (window.__zlog = window.__zlog || []).push(Object.assign({ t: Date.now(), typ }, data || {})); };
 
   // ---------- postavy ----------
   function charNode(kdo, pose, cls = "") {
@@ -157,7 +161,10 @@
           el("button", { class: "bigplay", "aria-label": "Přehrát video", onclick: () => this.start() }, playIcon(44)),
           el("h3", {}, "Video " + this.id + " · " + v.nazev),
           el("p", {}, "Délka " + v.delka + ". Video můžete kdykoli zastavit. Pod videem najdete přepis.")));
+      if (ZAZNAM) { this.overlay.innerHTML = ""; this.overlay.append(el("div", { class: "box" }, el("img", { class: "logo-img", src: "obrazky/elpida-logo.svg", alt: "", style: "display:block;margin:0 auto 18px;height:90px;width:auto" }), el("h3", { style: "font-size:1.6em" }, v.nazev), el("p", {}, KURZ.nazev + " · video " + this.id))); }
       this.stage.append(this.overlay);
+      // kliknutí do obrazu video pozastaví nebo znovu spustí
+      this.stage.addEventListener("click", (e) => { if (e.target.closest(".overlay, button, a")) return; if (this.playing && !this.finished) this.toggle(); });
       // ovládání
       this.playBtn = el("button", { class: "ctrl", "aria-label": "Přehrát", onclick: () => this.toggle() }, playIcon(24));
       this.progFill = el("i");
@@ -252,6 +259,7 @@
       if (r.pauza && this.v.otazka) await this.pausePanel(token);
     }
     showSubs(r) {
+      zlog("sub", { kdo: JMENA[r.kdo], kod: r.kod, text: r.text });
       this.subs.innerHTML = "";
       const s = el("span"); s.append(el("b", {}, JMENA[r.kdo] + (r.kdo === "CH" ? " píše:" : ":")), r.text);
       this.subs.append(s);
@@ -264,7 +272,10 @@
         await new Promise((res) => { a.onended = res; a.onerror = res; a.play().catch(() => res()); const guard = setTimeout(res, (a.duration || odhadSekund(r.text)) * 1000 + 3000); this.timers.push(guard); });
         this.audio = null;
       } else {
+        // replika bez nahrávky: v režimu záznamu se věta ukáže v obraze, jinak by video bylo chvíli němé
+        if (ZAZNAM) this.stage.classList.add("titulek-videt");
         await this.wait(odhadSekund(r.text) * 1000, token);
+        this.stage.classList.remove("titulek-videt");
       }
     }
     async wait(ms, token) {
@@ -364,14 +375,36 @@
       } else if (name === "kontakty-lista") {
         this.center.append(el("div", { class: "vhelp" }, el("b", {}, "Potřebujete pomoc hned? "), KURZ.kontakty.map((k) => k.nazev + " " + k.cislo).join(" · ")));
       } else if (name === "web") {
-        this.center.append(el("div", { class: "vweb" }, el("div", { class: "bar" }, "🔒 www.[organizace].cz/kontakt"), el("div", { class: "pg" }, el("b", {}, "Kontakt"), "Oficiální web organizace", el("br"), el("span", { class: "kontakt" }, "Linka pomoci: [OVĚŘENÉ ČÍSLO]"))));
+        this.center.append(el("div", { class: "vweb" }, el("div", { class: "bar" }, "🔒 www.elpida.cz"), el("div", { class: "pg" }, el("b", {}, "Kontakt"), "Oficiální web organizace Elpida", el("br"), el("span", { class: "kontakt" }, KURZ.kontakty[1].nazev + ": " + KURZ.kontakty[1].cislo))));
       } else if (name === "odkazy") {
         const g = el("div", { class: "vlinks" });
         KURZ.odkazy.forEach((o, i) => g.append(el("div", { style: "animation-delay:" + (i * .6) + "s" }, o.text, el("small", {}, o.url.replace("https://", "")))));
         this.center.append(g);
       }
     }
+    // v režimu záznamu se otázka ukáže, nechá čas na rozmyšlenou a pak se sama označí správná odpověď
+    async pausePanelZaznam(token) {
+      const q = this.v.otazka; this.subs.innerHTML = "";
+      const box = el("div", { class: "pausebox" }, el("span", { class: "kicker" }, "Zastavte a přemýšlejte"), el("h3", {}, q.text));
+      const list = el("ul", { class: "opts" }); const items = [];
+      q.moznosti.forEach((o) => { const b = el("div", { class: "opt" }, el("span", { class: "l" }, o.p), el("span", {}, o.text)); items.push(b); list.append(el("li", {}, b)); });
+      const fb = el("div"); box.append(list, fb);
+      const ov = el("div", { class: "overlay pausepanel" }, box); this.stage.append(ov);
+      zlog("otazka", { text: q.text + " " + q.moznosti.map((o) => o.p + ": " + o.text).join(" ") });
+      await sleep((odhadSekund(q.text + " " + q.moznosti.map((o) => o.text).join(" ")) + 3) * 1000);
+      const o = q.moznosti.find((x) => x.spravne);
+      items[q.moznosti.indexOf(o)].classList.add("ok");
+      fb.append(el("div", { class: "feedback" }, el("b", {}, "Správně je " + o.p + ". "), o.zv));
+      setPose(this.ozvena, "ozvena", "happy");
+      zlog("odpoved", { kod: o.kod || null, text: o.zv });
+      const a = o.kod ? await loadAudio(o.kod) : null;
+      if (a) { a.currentTime = 0; await new Promise((res) => { a.onended = res; a.play().catch(res); }); await sleep(1500); }
+      else await sleep((odhadSekund(o.zv) + 2.5) * 1000);
+      zlog("otazka-konec");
+      ov.remove();
+    }
     async pausePanel(token) {
+      if (ZAZNAM) return this.pausePanelZaznam(token);
       const q = this.v.otazka;
       this.paused = false;
       const box = el("div", { class: "pausebox" });
@@ -410,6 +443,13 @@
       progress.videa[this.id] = true; saveProgress();
       const m = MODULY.find((x) => x.c === this.v.modul);
       const next = nextVideoAfter(this.id);
+      if (ZAZNAM) {
+        zlog("konec");
+        const z = this.v.zasada ? ZASADY[this.v.zasada - 1] : null;
+        this.stage.append(el("div", { class: "overlay" }, el("div", { class: "box" }, z ? [el("span", { class: "tag" }, "Zásada " + z.c), el("h3", { style: "font-size:1.6em;margin-top:10px" }, z.nazev), el("p", {}, z.text)] : [el("h3", { style: "font-size:1.6em" }, KURZ.nazev), el("p", {}, "Pokračujte dalším modulem.")])));
+        setTimeout(() => { window.__zaznamHotovo = true; }, z ? 7000 : 3500);
+        return;
+      }
       const ov = el("div", { class: "overlay" }, el("div", { class: "box" },
         el("h3", {}, "Video skončilo"),
         el("p", {}, this.v.zasada ? "Zásada " + this.v.zasada + ": " + ZASADY[this.v.zasada - 1].nazev + ". " + ZASADY[this.v.zasada - 1].text : "Děkujeme, pokračujte dalším modulem."),
@@ -486,7 +526,7 @@
     const vids = el("ul", { class: "vid-list" });
     m.videa.forEach((id) => {
       const v = VIDEA[id]; const done = !!progress.videa[id];
-      vids.append(el("li", { class: done ? "done" : "" }, el("span", { class: "play", "aria-hidden": "true" }, done ? checkIcon() : playIcon(22)), el("div", { class: "t" }, el("b", {}, "Video " + id + " · " + v.nazev), el("span", {}, v.delka + (v.zasada ? " · zásada " + v.zasada + ": " + ZASADY[v.zasada - 1].nazev : ""))), el("a", { class: "btnmini", href: "#/video/" + id }, done ? "Přehrát znovu" : "Přehrát")));
+      vids.append(el("li", { class: done ? "done" : "" }, el("a", { class: "play", href: "#/video/" + id, "aria-label": "Přehrát video " + id + ": " + v.nazev }, done ? checkIcon() : playIcon(22)), el("div", { class: "t" }, el("b", {}, "Video " + id + " · " + v.nazev), el("span", {}, v.delka + (v.zasada ? " · zásada " + v.zasada + ": " + ZASADY[v.zasada - 1].nazev : ""))), el("a", { class: "btnmini", href: "#/video/" + id }, done ? "Přehrát znovu" : "Přehrát")));
     });
     const parts = [el("span", { class: "tag" }, "Modul " + m.c + " ze 4 · " + m.cas), el("h1", { style: "margin-top:12px" }, m.nazev), el("p", { class: "lead" }, m.popis)];
     if (m.videa.length) parts.push(el("h2", {}, m.videa.length === 1 ? "Video" : "Videa"), vids);
@@ -505,7 +545,7 @@
         el("h3", {}, "Chcete vědět víc?"), el("ul", {}, KURZ.odkazy.map((o) => el("li", {}, el("a", { href: o.url, target: "_blank", rel: "noopener" }, o.text)))));
     }
     if (m.c === 4) {
-      parts.push(el("div", { class: "guide-box" }, charNode("ozvena", "happy", "char"), el("p", {}, "Prošli jsme spolu šest videí. Než začnete test, projděte si ještě jednou čtyři zásady. V testu se k nim vrátíme.")),
+      parts.push(el("div", { class: "guide-box" }, charNode("ozvena", "happy", "char"), el("p", {}, "Prošli jsme spolu sedm videí. Než začnete test, projděte si ještě jednou čtyři zásady. V testu se k nim vrátíme.")),
         el("h2", {}, "Čtyři zásady"), zasadyCards(),
         el("h2", {}, "Závěrečný test"), el("p", {}, "Deset otázek ve třech podobách: výběr z možností, pravda či nepravda a hledání chyby v krátké ukázce. Po každé odpovědi krátce komentuje Ozvěna. Test lze kdykoli opakovat."),
         progress.test ? el("p", { class: "note" }, "Váš poslední výsledek: " + progress.test.body + " z " + TEST.length + (progress.test.uspel ? ". Test jste splnili." : ". Zkuste to znovu, nic se neděje.")) : null,
@@ -531,10 +571,11 @@
     const holder = el("div", {});
     wrap.append(holder);
     const others = el("ul", { class: "vid-list", style: "margin-top:26px" });
-    m.videa.forEach((o) => others.append(el("li", { class: (progress.videa[o] ? "done" : "") + (o === id ? " now" : ""), style: o === id ? "border-color:var(--ink);background:var(--teal-light)" : "" }, el("span", { class: "play", "aria-hidden": "true" }, progress.videa[o] ? checkIcon() : playIcon(22)), el("div", { class: "t" }, el("b", {}, "Video " + o + " · " + VIDEA[o].nazev), el("span", {}, VIDEA[o].delka)), o === id ? el("span", { class: "tag grey" }, "Právě sledujete") : el("a", { class: "btnmini", href: "#/video/" + o }, "Přehrát"))));
+    m.videa.forEach((o) => others.append(el("li", { class: (progress.videa[o] ? "done" : "") + (o === id ? " now" : ""), style: o === id ? "border-color:var(--ink);background:var(--teal-light)" : "" }, (o === id ? el("span", { class: "play", "aria-hidden": "true" }, progress.videa[o] ? checkIcon() : playIcon(22)) : el("a", { class: "play", href: "#/video/" + o, "aria-label": "Přehrát video " + o + ": " + VIDEA[o].nazev }, progress.videa[o] ? checkIcon() : playIcon(22))), el("div", { class: "t" }, el("b", {}, "Video " + o + " · " + VIDEA[o].nazev), el("span", {}, VIDEA[o].delka)), o === id ? el("span", { class: "tag grey" }, "Právě sledujete") : el("a", { class: "btnmini", href: "#/video/" + o }, "Přehrát"))));
     wrap.append(el("h2", {}, "Videa v modulu " + m.c), others, el("div", { class: "after" }, el("p", {}, "Zpět na přehled modulu nebo na úvod kurzu."), el("a", { class: "btn ghost", href: "#/modul/" + m.c }, "Modul " + m.c), el("a", { class: "btn ghost", href: "#/" }, "Úvod")), helpBox());
     page(wrap);
     activePlayer = new Player(id, holder);
+    if (ZAZNAM) { document.body.classList.add("zaznam"); const pl = activePlayer; window.__zaznamStart = async () => { zlog("start"); await sleep(3000); pl.start(); }; }
   }
 
   function viewZasady() {
@@ -558,7 +599,7 @@
         el("dt", {}, "Ruší mě pohyb postav."), el("dd", {}, "Zaškrtněte „Vypnout pohyb“ pod hlavní nabídkou. Postavy se přestanou hýbat, kurz funguje dál."),
         el("dt", {}, "Musím kurz dokončit najednou?"), el("dd", {}, "Ne. Dokončená videa si tento prohlížeč pamatuje. Vraťte se kdykoli, i druhý den."),
         el("dt", {}, "Co se stane, když v testu udělám chybu?"), el("dd", {}, "Nic. Ozvěna vám krátce vysvětlí, proč odpověď neplatí, a můžete pokračovat. Test lze opakovat, kolikrát chcete."),
-        el("dt", {}, "Kdo mluví ve videích?"), el("dd", {}, "Honza i Ozvěna jsou animované postavy a jejich hlas je vytvořen počítačem. Paní Janu a pana Tomáše v ukázkách namluvili lidé. Chatbot nemluví, jen píše.")),
+        el("dt", {}, "Kdo mluví ve videích?"), el("dd", {}, "Honza i Ozvěna jsou animované postavy. Všechny hlasy ve videích, i paní Jany, pana Tomáše, Marie a chatbota, jsou vytvořeny počítačem.")),
       el("p", { class: "note" }, "Kurz informuje. Neléčí a neposkytuje poradenství. Pokud je vám dlouho těžko, obraťte se na blízkého člověka, praktického lékaře nebo krizovou linku."),
       helpBox()));
   }
@@ -635,6 +676,12 @@
     renderCrumbs();
   }
   window.addEventListener("hashchange", route);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden || ZAZNAM) return;
+    stopReading();
+    const p = activePlayer;
+    if (p && p.playing && !p.paused && !p.finished && !p.pauseActive) p.toggle();
+  });
   if ("speechSynthesis" in window) speechSynthesis.getVoices();
   route();
 })();
